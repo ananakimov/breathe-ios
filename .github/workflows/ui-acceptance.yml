@@ -1,0 +1,41 @@
+name: iOS UI acceptance
+
+on:
+  push:
+    paths:
+      - 'app/**'
+      - 'tests/BreatheUITests/**'
+      - 'Breathe.xcodeproj/**'
+      - 'scripts/ui-test.sh'
+      - '.github/workflows/ui-acceptance.yml'
+  workflow_dispatch:
+
+jobs:
+  acceptance:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Среда и запуск приёмочного сценария
+        run: |
+          xcodebuild -version
+          ./scripts/ui-test.sh
+
+      - name: Экспорт снимков экрана из результатов XCTest
+        if: always()
+        run: |
+          for result in build/ui-*.xcresult; do
+            if [ -d "$result" ]; then
+              xcrun xcresulttool export attachments --path "$result" --output-path build/ui-attachments
+            fi
+          done
+
+      - name: Сохранить снимки и журнал
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-acceptance
+          path: |
+            build/ui-attachments/
+            build/ui-test-log.txt

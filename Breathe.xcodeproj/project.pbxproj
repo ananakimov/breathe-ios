@@ -14,11 +14,19 @@
 			remoteGlobalIDString = B7EA7E0A0000000000000000;
 			remoteInfo = Breathe;
 		};
+		B7EA7E280000000000000000 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B7EA7E010000000000000000 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B7EA7E0A0000000000000000;
+			remoteInfo = Breathe;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		B7EA7E080000000000000000 /* Breathe.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Breathe.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B7EA7E090000000000000000 /* BreatheTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BreatheTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B7EA7E1F0000000000000000 /* BreatheUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BreatheUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -32,6 +40,11 @@
 			path = BreatheTests;
 			sourceTree = "<group>";
 		};
+		B7EA7E1E0000000000000000 /* BreatheUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = BreatheUITests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -43,6 +56,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		B7EA7E100000000000000000 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B7EA7E220000000000000000 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -73,6 +93,7 @@
 			isa = PBXGroup;
 			children = (
 				B7EA7E070000000000000000 /* BreatheTests */,
+				B7EA7E1E0000000000000000 /* BreatheUITests */,
 			);
 			path = tests;
 			sourceTree = "<group>";
@@ -82,6 +103,7 @@
 			children = (
 				B7EA7E080000000000000000 /* Breathe.app */,
 				B7EA7E090000000000000000 /* BreatheTests.xctest */,
+				B7EA7E1F0000000000000000 /* BreatheUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -134,6 +156,29 @@
 			productReference = B7EA7E090000000000000000 /* BreatheTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		B7EA7E200000000000000000 /* BreatheUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B7EA7E250000000000000000 /* Build configuration list for PBXNativeTarget "BreatheUITests" */;
+			buildPhases = (
+				B7EA7E210000000000000000 /* Sources */,
+				B7EA7E220000000000000000 /* Frameworks */,
+				B7EA7E230000000000000000 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B7EA7E240000000000000000 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				B7EA7E1E0000000000000000 /* BreatheUITests */,
+			);
+			name = BreatheUITests;
+			packageProductDependencies = (
+			);
+			productName = BreatheUITests;
+			productReference = B7EA7E1F0000000000000000 /* BreatheUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -148,6 +193,10 @@
 						CreatedOnToolsVersion = 16.0;
 					};
 					B7EA7E0B0000000000000000 = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = B7EA7E0A0000000000000000;
+					};
+					B7EA7E200000000000000000 = {
 						CreatedOnToolsVersion = 16.0;
 						TestTargetID = B7EA7E0A0000000000000000;
 					};
@@ -169,6 +218,7 @@
 			targets = (
 				B7EA7E0A0000000000000000 /* Breathe */,
 				B7EA7E0B0000000000000000 /* BreatheTests */,
+				B7EA7E200000000000000000 /* BreatheUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -182,6 +232,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		B7EA7E110000000000000000 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B7EA7E230000000000000000 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -205,6 +262,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		B7EA7E210000000000000000 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -212,6 +276,11 @@
 			isa = PBXTargetDependency;
 			target = B7EA7E0A0000000000000000 /* Breathe */;
 			targetProxy = B7EA7E120000000000000000 /* PBXContainerItemProxy */;
+		};
+		B7EA7E240000000000000000 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B7EA7E0A0000000000000000 /* Breathe */;
+			targetProxy = B7EA7E280000000000000000 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -355,6 +424,23 @@
 			};
 			name = Debug;
 		};
+		B7EA7E260000000000000000 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ru.hse.mad.breathe.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = Breathe;
+			};
+			name = Debug;
+		};
 		B7EA7E1C0000000000000000 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -370,6 +456,23 @@
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Breathe.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Breathe";
+			};
+			name = Release;
+		};
+		B7EA7E270000000000000000 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ru.hse.mad.breathe.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = Breathe;
 			};
 			name = Release;
 		};
@@ -399,6 +502,15 @@
 			buildConfigurations = (
 				B7EA7E1B0000000000000000 /* Debug */,
 				B7EA7E1C0000000000000000 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B7EA7E250000000000000000 /* Build configuration list for PBXNativeTarget "BreatheUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B7EA7E260000000000000000 /* Debug */,
+				B7EA7E270000000000000000 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
