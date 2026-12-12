@@ -6,19 +6,24 @@
 
 - Xcode 27.2 (27B52), macOS 27.2.1, SDK iOS Simulator 27.2. Сборка приложения: `BUILD SUCCEEDED`. Компиляция тестов: `TEST BUILD SUCCEEDED`.
 - Все исходные 29 тестов Swift Testing запущены на macOS во временном Swift Package с неизменёнными файлами Domain, Data и BreatheTests. Результат: **29 тестов в 4 наборах пройдено, 0 ошибок**. См. `swift-testing-macos.log`.
-- Запуск приложения и штатный прогон `./scripts/test.sh` на iPhone Simulator ожидают загрузки среды iOS. Первая попытка завершилась сетевой ошибкой сервиса Apple; запущена повторная загрузка.
+- Чистый клон опубликованного репозитория повторно собран в Xcode. `TEST BUILD SUCCEEDED`.
+- Локальная загрузка iOS 27.2 прервалась из-за сетевой ошибки Apple; повторная загрузка продолжается. В облачном iPhone Simulator модульные тесты уже прошли.
 
 ## Автотесты
 
 | Параметр | Значение |
 |---|---|
-| Дата | 12.12.2026 (первичная проверка; iOS-прогон ожидается) |
-| Кто запускал | Codex по запросу участника команды |
-| Среда | macOS 27.2.1, Xcode 27.2; iPhone Simulator ещё устанавливается |
+| Дата | 12.12.2026 |
+| Кто запускал | Codex по запросу участника команды; GitHub Actions |
+| Среда | GitHub Actions, macOS 26.7.3, Xcode 26.6 (17F113), iPhone 17 Pro, iOS 26.5 |
 | Команда | `./scripts/test.sh` |
-| Результат | Ожидается прогон на iOS; на macOS 29 из 29 |
-| Коммит | Версия исходников в ветке `main` |
-| CI | [GitHub Actions](https://github.com/ananakimov/breathe-ios/actions) |
+| Результат | **TEST SUCCEEDED**, 29 из 29, 0 ошибок. [Журнал](ios-ci-test-log.txt) |
+| Коммит | `9e858d74968dfc732ff7e3b866ff47b92a2cf902` |
+| CI | [Успешный запуск GitHub Actions](https://github.com/ananakimov/breathe-ios/actions/runs/49012507288) |
+
+## UI-приёмка в GitHub Actions
+
+Первый прогон XCUITest ([журнал запуска](https://github.com/ananakimov/breathe-ios/actions/runs/49012507388)) остановился до проверки экранов: система тестирования не дождалась запуска приложения на iPhone 17 (iOS 26.4.1). Повторная проверка использует предварительную загрузку симулятора и прямой запуск приложения.
 
 ## Ручная приёмка
 

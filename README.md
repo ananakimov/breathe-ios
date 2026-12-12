@@ -24,9 +24,9 @@ iOS-приложение для дыхательных упражнений (Swi
 | Язык и UI | Swift, режим языка Swift 5; SwiftUI, Observation |
 | Тесты | Swift Testing (`import Testing`), 29 модульных тестов; дополнительный XCUITest |
 | Сторонние зависимости | нет |
-| Xcode | 16 или новее; сборка проверена на Xcode 27.2 (27B52) |
+| Xcode | 16 или новее; локальная сборка Xcode 27.2 (27B52), CI Xcode 26.6 (17F113) |
 | macOS | 27.2.1 |
-| Симулятор | SDK iOS Simulator 27.2; запуск ожидает установки образа iOS |
+| Симулятор | CI: iPhone 17 Pro, iOS 26.5; 29 из 29 тестов прошли |
 | Устройство | Проверка на физическом iPhone ещё не выполнялась |
 | CI | GitHub Actions, `macos-latest`, файл `.github/workflows/ios.yml` |
 
@@ -53,7 +53,7 @@ open Breathe.xcodeproj
 ```
 
 Скрипт сам выбирает доступный симулятор iPhone (или `DEVICE="iPhone 17" ./scripts/test.sh`) и сохраняет полный лог в `build/test-log.txt`.
-Ожидаемый результат: `** TEST SUCCEEDED **`, 29 тестов, 0 ошибок. На Mac все 29 исходных тестов Swift Testing уже прошли; результат прогона на iOS приведён в [demo/test-summary.md](demo/test-summary.md). В Xcode то же самое: **Product → Test** (⌘U).
+Ожидаемый результат: `** TEST SUCCEEDED **`, 29 тестов, 0 ошибок. Все 29 исходных тестов Swift Testing прошли на macOS и iPhone Simulator в GitHub Actions. Результат приведён в [demo/test-summary.md](demo/test-summary.md). В Xcode то же самое: **Product → Test** (⌘U).
 
 Тесты лежат в `tests/BreatheTests/`:
 
@@ -87,11 +87,12 @@ breathe-ios/
 │   ├── Domain/                 модели и правила (без UI)
 │   ├── Data/                   хранилище и состояние приложения
 │   └── UI/                     экраны SwiftUI
-├── tests/BreatheTests/         автотесты
+├── tests/BreatheTests/         29 модульных тестов
+├── tests/BreatheUITests/       дополнительный UI-сценарий
 ├── docs/                       архитектура, приёмка, ИИ, критерии, защита
 ├── demo/                       скриншоты и итог проверки
-├── scripts/test.sh             запуск тестов одной командой
-└── .github/workflows/ios.yml   CI: сборка и тесты на каждый push
+├── scripts/                   запуск модульных тестов и UI-приёмки
+└── .github/workflows/         CI: модульные тесты и UI-приёмка
 ```
 
 ## Безопасность и данные

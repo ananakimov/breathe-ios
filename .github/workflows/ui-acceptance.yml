@@ -39,3 +39,4 @@ jobs:
           path: |
             build/ui-attachments/
             build/ui-test-log.txt
+            build/ui-launch.png

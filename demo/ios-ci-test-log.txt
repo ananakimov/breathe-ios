@@ -1,0 +1,39 @@
+GitHub Actions: https://github.com/ananakimov/breathe-ios/actions/runs/49012507288
+Commit: 9e858d74968dfc732ff7e3b866ff47b92a2cf902
+Date: 2026-12-12
+Environment: macOS 26.7.3, Xcode 26.6 (17F113), iPhone 17 Pro (iOS 26.5)
+Command: ./scripts/test.sh
+
+Extracted successful test cases from the GitHub Actions test-log artifact:
+Test case 'StoreTests/builtInModeIsNotDeleted()' passed on 'Clone 1 of iPhone 17 Pro - Breathe (3390)' (0.011 seconds)
+Test case 'StatsTests/weekCountsLastSevenDays()' passed on 'Clone 1 of iPhone 17 Pro - Breathe (3390)' (0.011 seconds)
+Test case 'StatsTests/formatShowsSecondsAndMinutes()' passed on 'Clone 1 of iPhone 17 Pro - Breathe (3390)' (0.011 seconds)
+Test case 'StoreTests/tooShortSessionIsNotRecorded()' passed on 'Clone 1 of iPhone 17 Pro - Breathe (3390)' (0.011 seconds)
+Test case 'StatsTests/todayCountsOnlyToday()' passed on 'Clone 1 of iPhone 17 Pro - Breathe (3390)' (0.011 seconds)
+Test case 'StoreTests/invalidModeKeepsListAndStorageUnchanged()' passed on 'Clone 1 of iPhone 17 Pro - Breathe (3390)' (1.568 seconds)
+Test case 'StoreTests/editingModeReplacesIt()' passed on 'Clone 1 of iPhone 17 Pro - Breathe (3390)' (1.568 seconds)
+Test case 'StoreTests/customModeIsDeleted()' passed on 'Clone 1 of iPhone 17 Pro - Breathe (3390)' (1.568 seconds)
+Test case 'StoreTests/firstLaunchHasBuiltInModes()' passed on 'Clone 1 of iPhone 17 Pro - Breathe (3390)' (1.568 seconds)
+Test case 'StoreTests/corruptedDataFallsBackToDefaults()' passed on 'Clone 1 of iPhone 17 Pro - Breathe (3390)' (1.568 seconds)
+Test case 'StoreTests/savedModeSurvivesRestart()' passed on 'Clone 1 of iPhone 17 Pro - Breathe (3390)' (1.568 seconds)
+Test case 'StoreTests/sessionIsRecordedAndSurvivesRestart()' passed on 'Clone 1 of iPhone 17 Pro - Breathe (3390)' (1.568 seconds)
+Test case 'BreathingEngineTests/startGivesFirstCue()' passed on 'Clone 1 of iPhone 17 Pro - Breathe (3390)' (1.569 seconds)
+Test case 'BreathingEngineTests/resetReturnsToStart()' passed on 'Clone 1 of iPhone 17 Pro - Breathe (3390)' (1.569 seconds)
+Test case 'BreathingEngineTests/smallTicksChangePhaseOnTime()' passed on 'Clone 1 of iPhone 17 Pro - Breathe (3390)' (1.571 seconds)
+Test case 'BreathingEngineTests/phasesChangeInOrderAndRepeat()' passed on 'Clone 1 of iPhone 17 Pro - Breathe (3390)' (1.568 seconds)
+Test case 'BreathingEngineTests/timeDoesNotGoBeforeStart()' passed on 'Clone 1 of iPhone 17 Pro - Breathe (3390)' (1.569 seconds)
+Test case 'BreathingEngineTests/sessionFinishesAndStops()' passed on 'Clone 1 of iPhone 17 Pro - Breathe (3390)' (1.569 seconds)
+Test case 'BreathingEngineTests/pauseStopsTime()' passed on 'Clone 1 of iPhone 17 Pro - Breathe (3390)' (1.568 seconds)
+Test case 'BreathingEngineTests/circleGrowsOnInhaleAndShrinksOnExhale()' passed on 'Clone 1 of iPhone 17 Pro - Breathe (3390)' (1.569 seconds)
+Test case 'ModeRulesTests/tooLongNameIsRejected()' passed on 'Clone 1 of iPhone 17 Pro - Breathe (3390)' (0.007 seconds)
+Test case 'ModeRulesTests/modeWithoutPhasesIsRejected()' passed on 'Clone 1 of iPhone 17 Pro - Breathe (3390)' (0.225 seconds)
+Test case 'ModeRulesTests/sessionLengthOutOfRangeIsRejected()' passed on 'Clone 1 of iPhone 17 Pro - Breathe (3390)' (0.225 seconds)
+Test case 'ModeRulesTests/nameOfMaxLengthIsAccepted()' passed on 'Clone 1 of iPhone 17 Pro - Breathe (3390)' (0.225 seconds)
+Test case 'ModeRulesTests/validModeIsAcceptedAndNameTrimmed()' passed on 'Clone 1 of iPhone 17 Pro - Breathe (3390)' (0.226 seconds)
+Test case 'ModeRulesTests/phaseOutOfRangeIsRejected()' passed on 'Clone 1 of iPhone 17 Pro - Breathe (3390)' (0.225 seconds)
+Test case 'ModeRulesTests/nameOfSpacesIsRejected()' passed on 'Clone 1 of iPhone 17 Pro - Breathe (3390)' (0.225 seconds)
+Test case 'ModeRulesTests/builtInModesPassTheRules()' passed on 'Clone 1 of iPhone 17 Pro - Breathe (3390)' (0.225 seconds)
+Test case 'ModeRulesTests/emptyNameIsRejected()' passed on 'Clone 1 of iPhone 17 Pro - Breathe (3390)' (0.225 seconds)
+
+** TEST SUCCEEDED **
+29 tests passed, 0 failures.

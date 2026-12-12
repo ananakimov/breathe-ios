@@ -6,7 +6,7 @@ final class AcceptanceTests: XCTestCase {
     func testCreateModeRejectEmptyNameCompleteSessionAndRestoreHistory() throws {
         continueAfterFailure = false
         let app = XCUIApplication()
-        app.launch()
+        app.activate()
 
         XCTAssertTrue(card("Успокоение", in: app).waitForExistence(timeout: 15))
         XCTAssertTrue(card("Сон 4-7-8", in: app).exists)
@@ -54,7 +54,7 @@ final class AcceptanceTests: XCTestCase {
         capture("04-history")
 
         app.terminate()
-        app.launch()
+        app.activate()
         XCTAssertTrue(card("Morning", in: app).waitForExistence(timeout: 15))
         app.tabBars.buttons["История"].tap()
         XCTAssertTrue(app.staticTexts["Morning"].waitForExistence(timeout: 10))
