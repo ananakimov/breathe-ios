@@ -1,0 +1,93 @@
+Building for debugging...
+[Planning deferred tasks]
+[28 / 52]
+[29 / 53] Breathe
+[39 / 94]
+[46 / 94]
+[48 / 94]
+[53 / 94]
+[57 / 94]
+[60 / 94]
+[62 / 94]
+[63 / 94]
+[70 / 94] Breathe
+[78 / 94] Breathe
+[84 / 95] BreatheTests-product
+[85 / 103]
+[92 / 103] BreatheTests-product
+[97 / 103] BreatheTests-product
+[99 / 103] BreatheTests-product
+Build complete! (5,35 с)
+Test Suite 'All tests' started at 2026-12-12 21:38:40.488.
+Test Suite 'All tests' passed at 2026-12-12 21:38:40.490.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite StatsTests started.
+◇ Suite ModeRulesTests started.
+◇ Suite BreathingEngineTests started.
+◇ Suite StoreTests started.
+◇ Test todayCountsOnlyToday() started.
+◇ Test validModeIsAcceptedAndNameTrimmed() started.
+◇ Test tooLongNameIsRejected() started.
+◇ Test nameOfSpacesIsRejected() started.
+◇ Test phaseOutOfRangeIsRejected() started.
+◇ Test weekCountsLastSevenDays() started.
+◇ Test formatShowsSecondsAndMinutes() started.
+◇ Test modeWithoutPhasesIsRejected() started.
+◇ Test builtInModesPassTheRules() started.
+◇ Test emptyNameIsRejected() started.
+◇ Test nameOfMaxLengthIsAccepted() started.
+◇ Test phasesChangeInOrderAndRepeat() started.
+◇ Test startGivesFirstCue() started.
+◇ Test pauseStopsTime() started.
+◇ Test circleGrowsOnInhaleAndShrinksOnExhale() started.
+◇ Test sessionLengthOutOfRangeIsRejected() started.
+◇ Test smallTicksChangePhaseOnTime() started.
+◇ Test timeDoesNotGoBeforeStart() started.
+◇ Test resetReturnsToStart() started.
+◇ Test builtInModeIsNotDeleted() started.
+◇ Test sessionFinishesAndStops() started.
+◇ Test invalidModeKeepsListAndStorageUnchanged() started.
+◇ Test editingModeReplacesIt() started.
+◇ Test firstLaunchHasBuiltInModes() started.
+◇ Test customModeIsDeleted() started.
+◇ Test corruptedDataFallsBackToDefaults() started.
+◇ Test tooShortSessionIsNotRecorded() started.
+◇ Test sessionIsRecordedAndSurvivesRestart() started.
+◇ Test savedModeSurvivesRestart() started.
+✔ Test nameOfSpacesIsRejected() passed after 0.001 seconds.
+✔ Test tooLongNameIsRejected() passed after 0.001 seconds.
+✔ Test formatShowsSecondsAndMinutes() passed after 0.001 seconds.
+✔ Test modeWithoutPhasesIsRejected() passed after 0.001 seconds.
+✔ Test validModeIsAcceptedAndNameTrimmed() passed after 0.001 seconds.
+✔ Test phaseOutOfRangeIsRejected() passed after 0.001 seconds.
+✔ Test nameOfMaxLengthIsAccepted() passed after 0.001 seconds.
+✔ Test builtInModesPassTheRules() passed after 0.001 seconds.
+✔ Test emptyNameIsRejected() passed after 0.001 seconds.
+✔ Test circleGrowsOnInhaleAndShrinksOnExhale() passed after 0.001 seconds.
+✔ Test phasesChangeInOrderAndRepeat() passed after 0.001 seconds.
+✔ Test startGivesFirstCue() passed after 0.001 seconds.
+✔ Test sessionLengthOutOfRangeIsRejected() passed after 0.001 seconds.
+✔ Test smallTicksChangePhaseOnTime() passed after 0.001 seconds.
+✔ Test pauseStopsTime() passed after 0.001 seconds.
+✔ Test resetReturnsToStart() passed after 0.001 seconds.
+✔ Test builtInModeIsNotDeleted() passed after 0.001 seconds.
+✔ Test invalidModeKeepsListAndStorageUnchanged() passed after 0.001 seconds.
+✔ Test timeDoesNotGoBeforeStart() passed after 0.001 seconds.
+✔ Test sessionFinishesAndStops() passed after 0.001 seconds.
+✔ Test tooShortSessionIsNotRecorded() passed after 0.001 seconds.
+✔ Test sessionIsRecordedAndSurvivesRestart() passed after 0.001 seconds.
+✔ Test weekCountsLastSevenDays() passed after 0.001 seconds.
+✔ Test firstLaunchHasBuiltInModes() passed after 0.001 seconds.
+✔ Test todayCountsOnlyToday() passed after 0.001 seconds.
+✔ Test editingModeReplacesIt() passed after 0.001 seconds.
+✔ Suite BreathingEngineTests passed after 0.001 seconds.
+✔ Suite ModeRulesTests passed after 0.001 seconds.
+✔ Test customModeIsDeleted() passed after 0.001 seconds.
+✔ Suite StatsTests passed after 0.001 seconds.
+✔ Test corruptedDataFallsBackToDefaults() passed after 0.001 seconds.
+✔ Test savedModeSurvivesRestart() passed after 0.001 seconds.
+✔ Suite StoreTests passed after 0.001 seconds.
+✔ Test run with 29 tests in 4 suites passed after 0.001 seconds.

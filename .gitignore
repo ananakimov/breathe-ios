@@ -1,0 +1,18 @@
+# Xcode: личные настройки и сборки
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# macOS
+.DS_Store
+
+# Секреты и локальные настройки (в проекте их нет, правило на будущее)
+.env
+*.env
+Secrets.xcconfig
+*.p12
+*.mobileprovision

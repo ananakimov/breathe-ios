@@ -1,0 +1,28 @@
+name: iOS tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Версии инструментов
+        run: |
+          xcodebuild -version
+          xcrun simctl list devices available | grep iPhone | head -5
+
+      - name: Сборка и тесты на симуляторе
+        run: ./scripts/test.sh
+
+      - name: Сохранить лог
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-log
+          path: build/test-log.txt
