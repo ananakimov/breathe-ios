@@ -31,11 +31,11 @@
 
 | Проверка | Баллы | Подтверждение |
 |---|---:|---|
-| Пользовательский сценарий: основной путь | 1 | Шаги 1–8 в [acceptance.md](acceptance.md); интерфейс и скриншоты требуют прогона на iPhone Simulator |
-| Пользовательский сценарий: ошибка или граница | 1 | Пустое название и режим без фаз: шаги 9–12, подсказка на экране, `Store` не меняет данные (`StoreTests.invalidModeKeepsListAndStorageUnchanged`). Граница: сессия короче 10 сек не пишется (шаг 13). Правила проверены автотестами; экран ошибки ещё предстоит проверить |
-| Воспроизводимость | 1 | Нет зависимостей и ключей; `git clone` → `open Breathe.xcodeproj` → ⌘R; тесты `./scripts/test.sh`; сборка из чистого клона успешна; [GitHub Actions](https://github.com/ananakimov/breathe-ios/actions/runs/49012507288) прошёл все 29 тестов на iOS Simulator |
+| Пользовательский сценарий: основной путь | 1 | [Успешный XCUITest](https://github.com/ananakimov/breathe-ios/actions/runs/49013655986): создание режима, завершение сессии, история, перезапуск; [снимки](../demo/screenshots/) |
+| Пользовательский сценарий: ошибка или граница | 1 | Пустое название и режим без фаз: шаги 9–12, подсказка на экране, `Store` не меняет данные (`StoreTests.invalidModeKeepsListAndStorageUnchanged`). Граница: сессия короче 10 сек не пишется (шаг 13). Правила проверены автотестами; XCUITest подтвердил состояние ошибки, [снимок ошибки](../demo/screenshots/05-error-empty-name.png) |
+| Воспроизводимость | 1 | Нет зависимостей и ключей; `git clone` → `open Breathe.xcodeproj` → ⌘R; тесты `./scripts/test.sh`; сборка из чистого клона успешна; [GitHub Actions](https://github.com/ananakimov/breathe-ios/actions/runs/49013655874) прошёл все 29 тестов на iOS Simulator |
 | Архитектура | 1 | Слои Domain / Data / UI, схема потока данных, спорное решение UserDefaults + JSON с ценой и порогом пересмотра — [architecture.md](architecture.md) |
-| Тестирование | 1 | Ключевое правило `ModeRules.validate` — 9 тестов; все 29 тестов Swift Testing прошли на macOS и iOS Simulator; команда запуска на iOS и ожидаемый результат в README; ручная приёмка — 16 шагов |
+| Тестирование | 1 | Ключевое правило `ModeRules.validate` — 9 тестов; все 29 тестов Swift Testing и отдельный XCUITest прошли на iOS Simulator; команда запуска на iOS и ожидаемый результат в README; ручная приёмка — 16 шагов |
 | Безопасность | 0,5 | Нет разрешений и сети, данные только на устройстве, `PrivacyInfo.xcprivacy`, нет секретов и реальных персональных данных, `.gitignore` для файлов подписи |
 | Прозрачность ИИ | 0,5 | [ai-usage.md](ai-usage.md): инструмент, даты, что предложено, что отклонено, чем проверено |
 

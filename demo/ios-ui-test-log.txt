@@ -1,0 +1,37 @@
+GitHub Actions: https://github.com/ananakimov/breathe-ios/actions/runs/49013655986
+Commit: 36fe67508b93812218910a69e955d4f48ff839e1
+Date: 2026-12-12
+Environment: Xcode 26.6, iPhone 17 Pro (iOS 26.5)
+Command: ./scripts/ui-test.sh
+
+Extract of the successful XCTest log:
+Test Case '-[BreatheUITests.AcceptanceTests testCreateModeRejectEmptyNameCompleteSessionAndRestoreHistory]' started.
+    t =     1.37s Open ru.hse.mad.breathe
+    t =     3.83s Added attachment named '01-modes'
+    t =     3.84s Tap "Новый режим" Button
+    t =     8.77s Tap "Сохранить" Button
+    t =    11.76s Added attachment named '05-error-empty-name'
+    t =    11.93s Tap TextField (First Match)
+    t =    40.75s Type 'Morning' into "Например, Утро" TextField
+    t =    42.51s Checking existence of `"Введите название режима" StaticText`
+    t =    42.78s Tap "Сохранить" Button
+    t =    45.55s Tap Button (First Match)
+    t =    48.27s Tap "Старт" Button
+    t =    51.98s Added attachment named '02-breathing'
+    t =    51.98s Tap "Пауза" Button
+    t =    53.73s Tap "play.fill" Button
+    t =    54.13s Waiting 240.0s for "Готово" StaticText to exist
+    t =   232.68s Added attachment named '03-finished'
+    t =   233.78s Tap "История" Button
+    t =   236.47s Waiting 10.0s for "Morning" StaticText to exist
+    t =   237.75s Checking existence of `"3 мин" StaticText`
+    t =   238.09s Added attachment named '04-history'
+    t =   238.09s Terminate ru.hse.mad.breathe:9283
+    t =   239.17s Open ru.hse.mad.breathe
+    t =   292.95s Tap "История" Button
+    t =   295.91s Waiting 10.0s for "Morning" StaticText to exist
+Test Case '-[BreatheUITests.AcceptanceTests testCreateModeRejectEmptyNameCompleteSessionAndRestoreHistory]' passed (298.371 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 298.371 (298.379) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 298.371 (298.380) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 298.371 (298.383) seconds
+** TEST EXECUTE SUCCEEDED **

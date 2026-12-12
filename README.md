@@ -2,7 +2,7 @@
 
 iOS-приложение для дыхательных упражнений (Swift, SwiftUI). Учебный проект траектории «Приложение» дисциплины MAD 2026 (ВШЭ МИЭМ).
 
-Команда из трёх участников. Версия для проверки: ветка `main`.
+Команда из трёх участников. Версия сдачи: тег `v1.0`.
 
 ## Задача, пользователь и сценарий
 
@@ -26,9 +26,9 @@ iOS-приложение для дыхательных упражнений (Swi
 | Сторонние зависимости | нет |
 | Xcode | 16 или новее; локальная сборка Xcode 27.2 (27B52), CI Xcode 26.6 (17F113) |
 | macOS | 27.2.1 |
-| Симулятор | CI: iPhone 17 Pro, iOS 26.5; 29 из 29 тестов прошли |
+| Симулятор | CI: iPhone 17 Pro, iOS 26.5; 29 из 29 модульных тестов и 1 UI-тест прошли |
 | Устройство | Проверка на физическом iPhone ещё не выполнялась |
-| CI | GitHub Actions, `macos-latest`, файл `.github/workflows/ios.yml` |
+| CI | GitHub Actions, `macos-latest`; [модульные тесты](https://github.com/ananakimov/breathe-ios/actions/runs/49013655874), [UI-приёмка](https://github.com/ananakimov/breathe-ios/actions/runs/49013655986) |
 
 ## Запуск с чистой копии
 
@@ -37,6 +37,7 @@ iOS-приложение для дыхательных упражнений (Swi
 ```bash
 git clone https://github.com/ananakimov/breathe-ios.git breathe-ios
 cd breathe-ios
+git checkout v1.0
 open Breathe.xcodeproj
 ```
 
@@ -64,7 +65,7 @@ open Breathe.xcodeproj
 | `StoreTests.swift` | ошибка не меняет список и хранилище, данные переживают перезапуск, короткая сессия не пишется, повреждённые данные |
 | `StatsTests.swift` | статистика за сегодня и за 7 дней |
 
-Ручная приёмка — [docs/acceptance.md](docs/acceptance.md). Дополнительный сценарий UI-проверки на чистом симуляторе запускается через `./scripts/ui-test.sh` (схема `BreatheUIAcceptance`). Он проверяет пустое название, создание режима, прохождение сессии и восстановление истории, сохраняет снимки в `.xcresult`.
+Ручная приёмка — [docs/acceptance.md](docs/acceptance.md). Дополнительный сценарий UI-проверки на чистом симуляторе запускается через `./scripts/ui-test.sh` (схема `BreatheUIAcceptance`). Он проверяет пустое название, создание режима, прохождение сессии и восстановление истории, сохраняет снимки в `.xcresult`. Прогон успешно завершился на iPhone 17 Pro (iOS 26.5): [результат](https://github.com/ananakimov/breathe-ios/actions/runs/49013655986), [пять снимков](demo/screenshots/).
 
 ## Документы
 
