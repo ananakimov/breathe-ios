@@ -2,7 +2,7 @@
 
 iOS-приложение для дыхательных упражнений (Swift, SwiftUI). Учебный проект траектории «Приложение» дисциплины MAD 2026 (ВШЭ МИЭМ).
 
-Команда из трёх участников. Версия сдачи: тег `v1.0.1`.
+Команда из трёх участников. Версия сдачи: тег `v1.0.2`.
 
 ## Задача, пользователь и сценарий
 
@@ -37,7 +37,7 @@ iOS-приложение для дыхательных упражнений (Swi
 ```bash
 git clone https://github.com/ananakimov/breathe-ios.git breathe-ios
 cd breathe-ios
-git checkout v1.0.1
+git checkout v1.0.2
 open Breathe.xcodeproj
 ```
 
