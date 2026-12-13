@@ -2,7 +2,7 @@
 
 iOS-приложение для дыхательных упражнений (Swift, SwiftUI). Учебный проект траектории «Приложение» дисциплины MAD 2026 (ВШЭ МИЭМ).
 
-Команда из трёх участников. Версия сдачи: тег `v1.0`.
+Команда из трёх участников. Версия сдачи: тег `v1.0.1`.
 
 ## Задача, пользователь и сценарий
 
@@ -37,7 +37,7 @@ iOS-приложение для дыхательных упражнений (Swi
 ```bash
 git clone https://github.com/ananakimov/breathe-ios.git breathe-ios
 cd breathe-ios
-git checkout v1.0
+git checkout v1.0.1
 open Breathe.xcodeproj
 ```
 
@@ -72,8 +72,6 @@ open Breathe.xcodeproj
 - [Архитектура: модули, поток данных, спорное решение](docs/architecture.md)
 - [Сценарии приёмки](docs/acceptance.md)
 - [Использование ИИ](docs/ai-usage.md)
-- [Соответствие критериям оценивания](docs/criteria.md)
-- [Подготовка к защите](docs/defense.md)
 - [Результат проверки](demo/test-summary.md)
 - [Скриншоты](demo/screenshots/)
 
@@ -90,7 +88,10 @@ breathe-ios/
 │   └── UI/                     экраны SwiftUI
 ├── tests/BreatheTests/         29 модульных тестов
 ├── tests/BreatheUITests/       дополнительный UI-сценарий
-├── docs/                       архитектура, приёмка, ИИ, критерии, защита
+├── docs/
+│   ├── architecture.md         модули и поток данных
+│   ├── acceptance.md           шаги проверки и результаты
+│   └── ai-usage.md             использование ИИ и перепроверка
 ├── demo/                       скриншоты и итог проверки
 ├── scripts/                   запуск модульных тестов и UI-приёмки
 └── .github/workflows/         CI: модульные тесты и UI-приёмка
