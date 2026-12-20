@@ -45,6 +45,25 @@ struct BreathingEngineTests {
         #expect(engine.phase.kind == .exhale)
     }
 
+    @Test func everyTickMatchesClockThroughLongestSession() throws {
+        var mode = calm
+        mode.minutes = ModeRules.minutesRange.upperBound
+        var engine = BreathingEngine(mode: mode)
+        engine.toggle()
+        let duration = mode.minutes * 60
+        for tick in 1...(duration * 10) {
+            engine.tick(by: 0.1)
+            let seconds = tick / 10
+            let cycle = seconds % 10
+            let phaseLeft = cycle < 4 ? 4 - cycle : 10 - cycle
+            try #require(Int(engine.elapsed) == seconds, "Шаг \(tick)")
+            try #require(engine.remainingSeconds == duration - seconds, "Шаг \(tick)")
+            try #require(engine.secondsLeftInPhase == phaseLeft, "Шаг \(tick)")
+        }
+        #expect(engine.isFinished)
+        #expect(!engine.isRunning)
+    }
+
     @Test func pauseStopsTime() {
         var engine = BreathingEngine(mode: calm)
         engine.toggle()

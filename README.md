@@ -2,7 +2,7 @@
 
 iOS-приложение для дыхательных упражнений (Swift, SwiftUI). Учебный проект траектории «Приложение» дисциплины MAD 2026 (ВШЭ МИЭМ).
 
-Команда из трёх участников. Версия сдачи: тег `v1.0.2`.
+Команда из трёх участников. Версия сдачи: тег `v1.0.3`.
 
 ## Задача, пользователь и сценарий
 
@@ -22,13 +22,13 @@ iOS-приложение для дыхательных упражнений (Swi
 |---|---|
 | Платформа | iOS 17.0 и новее, только iPhone, портретная ориентация |
 | Язык и UI | Swift, режим языка Swift 5; SwiftUI, Observation |
-| Тесты | Swift Testing (`import Testing`), 29 модульных тестов; дополнительный XCUITest |
+| Тесты | Swift Testing (`import Testing`), 31 модульный тест; дополнительный XCUITest |
 | Сторонние зависимости | нет |
-| Xcode | 16 или новее; локальная сборка Xcode 27.2 (27B52), CI Xcode 26.6 (17F113) |
+| Xcode | 16 или новее; локальная сборка Xcode 27.3, CI Xcode 26.6 (17F113) |
 | macOS | 27.2.1 |
-| Симулятор | CI: iPhone 17 Pro, iOS 26.5; 29 из 29 модульных тестов и 1 UI-тест прошли |
+| Симулятор | iPhone 17, iOS 27.2 (локально) и iPhone 17 Pro, iOS 26.5 (CI для `v1.0.2`) |
 | Устройство | Проверка на физическом iPhone ещё не выполнялась |
-| CI | GitHub Actions, `macos-latest`; [модульные тесты](https://github.com/ananakimov/breathe-ios/actions/runs/49013655874), [UI-приёмка](https://github.com/ananakimov/breathe-ios/actions/runs/49013655986) |
+| CI | GitHub Actions для `v1.0.2`, `macos-latest`; [модульные тесты](https://github.com/ananakimov/breathe-ios/actions/runs/49013655874), [UI-приёмка](https://github.com/ananakimov/breathe-ios/actions/runs/49013655986) |
 
 ## Запуск с чистой копии
 
@@ -37,7 +37,7 @@ iOS-приложение для дыхательных упражнений (Swi
 ```bash
 git clone https://github.com/ananakimov/breathe-ios.git breathe-ios
 cd breathe-ios
-git checkout v1.0.2
+git checkout v1.0.3
 open Breathe.xcodeproj
 ```
 
@@ -54,7 +54,7 @@ open Breathe.xcodeproj
 ```
 
 Скрипт сам выбирает доступный симулятор iPhone (или `DEVICE="iPhone 17" ./scripts/test.sh`) и сохраняет полный лог в `build/test-log.txt`.
-Ожидаемый результат: `** TEST SUCCEEDED **`, 29 тестов, 0 ошибок. Все 29 исходных тестов Swift Testing прошли на macOS и iPhone Simulator в GitHub Actions. Результат приведён в [demo/test-summary.md](demo/test-summary.md). В Xcode то же самое: **Product → Test** (⌘U).
+Ожидаемый результат: `** TEST SUCCEEDED **`, 31 тест, 0 ошибок. Результат приведён в [demo/test-summary.md](demo/test-summary.md). В Xcode то же самое: **Product → Test** (⌘U).
 
 Тесты лежат в `tests/BreatheTests/`:
 
@@ -86,7 +86,7 @@ breathe-ios/
 │   ├── Domain/                 модели и правила (без UI)
 │   ├── Data/                   хранилище и состояние приложения
 │   └── UI/                     экраны SwiftUI
-├── tests/BreatheTests/         29 модульных тестов
+├── tests/BreatheTests/         31 модульный тест
 ├── tests/BreatheUITests/       дополнительный UI-сценарий
 ├── docs/
 │   ├── architecture.md         модули и поток данных

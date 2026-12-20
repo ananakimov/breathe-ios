@@ -7,8 +7,12 @@ struct BreathingEngine {
 
     private(set) var isRunning = false
     private(set) var phaseIndex = 0          // номер текущей фазы
-    private(set) var phaseTime = 0.0         // сколько секунд идёт текущая фаза
-    private(set) var elapsed = 0.0           // сколько секунд идёт вся сессия
+    private var phaseNanoseconds: Int64 = 0
+    // Складываем целые наносекунды, чтобы 100 шагов по 0,1 с давали ровно 10 с.
+    private var elapsedNanoseconds: Int64 = 0
+    private static let nanosPerSecond: Int64 = 1_000_000_000
+    var phaseTime: Double { Double(phaseNanoseconds) / Double(Self.nanosPerSecond) }
+    var elapsed: Double { Double(elapsedNanoseconds) / Double(Self.nanosPerSecond) }
     private(set) var cueCount = 0            // растёт при старте и смене фазы (сигнал для вибрации)
 
     /// Режим должен пройти ModeRules.validate: в нём есть хотя бы одна фаза.
@@ -53,14 +57,16 @@ struct BreathingEngine {
     mutating func tick(by dt: Double) -> Bool {
         guard isRunning, dt > 0 else { return false }
 
-        elapsed = min(elapsed + dt, totalSeconds)
-        phaseTime += dt
+        let limit = Int64(totalSeconds) * Self.nanosPerSecond
+        let step = Int64((min(dt, totalSeconds) * Double(Self.nanosPerSecond)).rounded())
+        let advance = min(step, limit - elapsedNanoseconds)
+        elapsedNanoseconds += advance
+        phaseNanoseconds += advance
 
         var changed = false
         // Фаза закончилась: переходим к следующей, после последней — снова к первой.
-        // Маленький допуск защищает от ошибок округления 0.1 + 0.1 + ...
-        while phaseTime >= Double(phase.seconds) - 0.000_1 {
-            phaseTime = max(phaseTime - Double(phase.seconds), 0)
+        while phaseNanoseconds >= Int64(phase.seconds) * Self.nanosPerSecond {
+            phaseNanoseconds -= Int64(phase.seconds) * Self.nanosPerSecond
             phaseIndex = (phaseIndex + 1) % mode.phases.count
             changed = true
         }
@@ -74,7 +80,7 @@ struct BreathingEngine {
     mutating func reset() {
         isRunning = false
         phaseIndex = 0
-        phaseTime = 0
-        elapsed = 0
+        phaseNanoseconds = 0
+        elapsedNanoseconds = 0
     }
 }

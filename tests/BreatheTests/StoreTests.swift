@@ -68,6 +68,21 @@ struct StoreTests {
         #expect(Store(storage: storage).sessions.first?.seconds == 300)
     }
 
+    @Test func timerSessionAtRecordingThresholdSurvivesRestart() {
+        let mode = BreathMode.defaults[0]
+        for (ticks, expected) in [(99, [Int]()), (100, [10]), (101, [10]),
+                                  (199, [19]), (200, [20]), (201, [20])] {
+            let storage = MemoryStorage()
+            var engine = BreathingEngine(mode: mode)
+            engine.toggle()
+            for _ in 0..<ticks { engine.tick(by: 0.1) }
+
+            Store(storage: storage).recordSession(modeName: mode.name, seconds: Int(engine.elapsed))
+            let restored = Store(storage: storage).sessions.map(\.seconds)
+            #expect(restored == expected, "Шагов таймера: \(ticks)")
+        }
+    }
+
     @Test func tooShortSessionIsNotRecorded() {
         let store = Store(storage: MemoryStorage())
         let added = store.recordSession(modeName: "Успокоение", seconds: SessionRules.minimumSeconds - 1)
